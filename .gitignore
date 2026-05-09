@@ -1,0 +1,19 @@
+# 下载的文件
+msix_downloads/
+*.msix
+*.msixbundle
+*.eappx
+*.appx
+*.appxbundle
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.venv/
+venv/
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,47 @@
+name: Fetch MSIX Package and Publish to Releases
+
+on:
+  # 每 5 天执行一次（UTC 时间 00:00）
+  schedule:
+    - cron: '0 0 */5 * *'
+  # 也支持手动触发
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch-and-release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run fetch script
+        id: fetch
+        env:
+          # 用于 GitHub Releases API 的 Token
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python scripts/fetch_and_release.py
+
+      - name: Create Release and Upload Assets
+        uses: softprops/action-gh-release@v2
+        with:
+          files: msix_downloads/*.msix*
+          tag_name: ${{ steps.fetch.outputs.release_tag }}
+          name: "MSIX Update - ${{ steps.fetch.outputs.release_tag }}"
+          body: |
+            ## Microsoft Store MSIX Package Auto-Fetch
+
+            - **Application URL**: https://apps.microsoft.com/detail/9plm9xgg6vks?hl=zh-CN&gl=GB
+            - **Fetch Time**: ${{ steps.fetch.outputs.fetch_time }}
+            - **Download Ring**: retail
+          draft: false
+          prerelease: false

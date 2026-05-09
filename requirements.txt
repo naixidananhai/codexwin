@@ -1,0 +1,5 @@
+# 本项目脚本仅使用 Python 标准库（urllib, re, ssl 等），无需额外依赖。
+# 以下保留仅用于 CI 环境便捷安装（实际不会用到）：
+# requests>=2.31
+# beautifulsoup4>=4.12
+# lxml>=5.0
